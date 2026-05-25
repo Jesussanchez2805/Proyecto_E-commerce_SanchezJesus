@@ -7,7 +7,7 @@
  */
 
 import StorageService from './services/storage.js';
-import NotificationToast from '../components/common/notification-toast.js';
+import NotificationToast from './components/common/notification-toast.js';
 import './components/admin/admin-sidebar.js';
 import './components/admin/category-manager.js';
 import './components/admin/product-manager.js';
