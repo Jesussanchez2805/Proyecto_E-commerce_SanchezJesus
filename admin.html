@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Panel de administración — Tienda de Moda Premium" />
+  <title>Admin — Store Management</title>
+
+  <!-- Fuentes premium -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- CSS Global -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+
+  <style>
+    /* ═══════════════════════════════════════════════
+     * ESTILOS EXCLUSIVOS DEL PANEL ADMIN
+     * ════════════════════════════════════════════ */
+
+    /* ── PANTALLA DE LOGIN ──────────────────────── */
+    .login-screen {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+    }
+
+    .login-left {
+      background-color: var(--color-black-rich);
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: var(--space-16);
+      overflow: hidden;
+    }
+
+    .login-left__content { position: relative; z-index: 2; }
+
+    .login-left__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: var(--weight-light);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--color-white-pure);
+      margin-bottom: var(--space-4);
+    }
+
+    .login-left__sub {
+      font-size: var(--text-sm);
+      color: rgba(255,255,255,0.45);
+      max-width: 32ch;
+    }
+
+    .login-left__deco {
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      font-family: var(--font-display);
+      font-size: 22rem;
+      font-weight: 700;
+      line-height: 1;
+      color: rgba(255,255,255,0.03);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .login-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-12);
+      background: var(--color-white-warm);
+    }
+
+    .login-form {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    .login-form__title {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: var(--weight-light);
+      color: var(--color-black-rich);
+      margin-bottom: var(--space-1);
+    }
+
+    .login-form__sub {
+      font-size: var(--text-sm);
+      color: var(--color-gray-400);
+    }
+
+    .login-eye-btn {
+      position: absolute;
+      right: 0.875rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--color-gray-300);
+      display: flex;
+      align-items: center;
+      transition: color var(--duration-fast);
+    }
+
+    .login-eye-btn:hover { color: var(--color-gray-600); }
+
+    .login-error-box {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-4);
+      background: var(--color-error-soft);
+      border-left: 3px solid var(--color-accent);
+      font-size: var(--text-sm);
+      color: var(--color-accent);
+    }
+
+    .login-hint {
+      text-align: center;
+      font-size: var(--text-xs);
+      color: var(--color-gray-300);
+      letter-spacing: var(--tracking-wide);
+    }
+
+    @media (max-width: 768px) {
+      .login-screen { grid-template-columns: 1fr; }
+      .login-left   { display: none; }
+      .login-right  { padding: var(--space-8) var(--space-6); }
+    }
+
+    /* ── LAYOUT DEL DASHBOARD ─────────────────── */
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ──────────────────────────────── */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background-color: var(--color-black-rich);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .sidebar__brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-6) var(--space-6);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .sidebar__brand-mark {
+      width: 36px;
+      height: 36px;
+      background-color: var(--color-accent);
+      color: var(--color-white-pure);
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar__brand-name {
+      display: block;
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+      color: var(--color-white-pure);
+      letter-spacing: var(--tracking-wide);
+    }
+
+    .sidebar__brand-sub {
+      display: block;
+      font-size: var(--text-xs);
+      color: rgba(255,255,255,0.35);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+    }
+
+    .sidebar__nav { flex: 1; padding: var(--space-4) 0; }
+
+    .sidebar__list { display: flex; flex-direction: column; gap: var(--space-1); }
+
+    .sidebar__item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      width: 100%;
+      padding: var(--space-3) var(--space-6);
+      font-size: var(--text-sm);
+      color: rgba(255,255,255,0.5);
+      transition: all var(--duration-base) var(--ease-out);
+      border-left: 2px solid transparent;
+      text-align: left;
+    }
+
+    .sidebar__item:hover {
+      color: var(--color-white-pure);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .sidebar__item.is-active {
+      color: var(--color-white-pure);
+      border-left-color: var(--color-accent);
+      background: rgba(255,255,255,0.07);
+    }
+
+    .sidebar__item-icon { flex-shrink: 0; opacity: 0.7; }
+    .sidebar__item.is-active .sidebar__item-icon { opacity: 1; }
+
+    .sidebar__footer {
+      padding: var(--space-4) var(--space-6);
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .sidebar__logout {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      width: 100%;
+      padding: var(--space-3) 0;
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      transition: color var(--duration-base);
+    }
+
+    .sidebar__logout:hover { color: var(--color-accent); }
+
+    /* ── TOPBAR ───────────────────────────────── */
+    .admin-main {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: var(--color-white-warm);
+    }
+
+    .admin-topbar {
+      position: sticky;
+      top: 0;
+      z-index: var(--z-sticky);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--space-8);
+      height: 64px;
+      background: var(--color-white-pure);
+      border-bottom: var(--border-hairline);
+    }
+
+    .admin-topbar__title {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: var(--weight-light);
+      letter-spacing: var(--tracking-tight);
+    }
+
+    .admin-topbar__user {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wide);
+      color: var(--color-gray-400);
+      text-transform: uppercase;
+    }
+
+    .admin-content {
+      flex: 1;
+      padding: var(--space-8);
+    }
+
+    /* ── SECCIONES MANAGER ─────────────────────── */
+    .mgr-section {}
+
+    .mgr-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+      flex-wrap: wrap;
+    }
+
+    .mgr-title {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: var(--weight-light);
+      margin-bottom: var(--space-1);
+    }
+
+    .mgr-subtitle {
+      font-size: var(--text-sm);
+      color: var(--color-gray-400);
+      max-width: none;
+    }
+
+    /* ── DASHBOARD KPIs ─────────────────────── */
+    .dashboard {}
+
+    .dashboard-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-4);
+      margin-bottom: var(--space-8);
+    }
+
+    .kpi-card {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-6);
+      background: var(--color-white-pure);
+      border: var(--border-hairline);
+      transition: box-shadow var(--duration-base) var(--ease-out);
+    }
+
+    .kpi-card:hover { box-shadow: var(--shadow-md); }
+
+    .kpi-card__icon {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-white-muted);
+      flex-shrink: 0;
+    }
+
+    .kpi-card__value {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: var(--weight-light);
+      line-height: 1;
+      color: var(--color-black-rich);
+      margin-bottom: var(--space-1);
+    }
+
+    .kpi-card__label {
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--color-gray-400);
+      max-width: none;
+    }
+
+    .dashboard-recent {
+      background: var(--color-white-pure);
+      border: var(--border-hairline);
+      padding: var(--space-6);
+    }
+
+    /* ── RESPONSIVE ADMIN ────────────────────── */
+    @media (max-width: 1024px) {
+      .admin-layout { grid-template-columns: 200px 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .admin-layout { grid-template-columns: 1fr; }
+
+      .sidebar {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        width: 260px;
+        z-index: var(--z-modal);
+        transition: left var(--duration-slow) var(--ease-out);
+      }
+
+      .sidebar.is-open { left: 0; }
+
+      .admin-topbar { padding: 0 var(--space-4); }
+      .admin-content { padding: var(--space-6) var(--space-4); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Punto de montaje de la app admin -->
+  <div id="app-root"></div>
+  <notification-toast></notification-toast>
+
+  <!-- Bootstrap del admin -->
+  <script type="module" src="js/admin-app.js"></script>
+</body>
+</html>
