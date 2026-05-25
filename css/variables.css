@@ -1,0 +1,194 @@
+/**
+ * variables.css
+ * Sistema de diseño: paleta, tipografía y espaciado
+ */
+
+:root {
+
+  /* ─────────────────────────────────────────────
+   * PALETA CROMÁTICA
+   * Dominantes: negros y blancos puros
+   * Secundarios: grises sofisticados con temperatura fría
+   * Acento: rojo oxidado — distingue CTAs sin perder elegancia
+   * ───────────────────────────────────────────── */
+
+  /* Negros */
+  --color-black-pure:    #000000;
+  --color-black-rich:    #0A0A0A;
+  --color-black-soft:    #111111;
+
+  /* Blancos */
+  --color-white-pure:    #FFFFFF;
+  --color-white-warm:    #F8F8F6;
+  --color-white-muted:   #F0F0EE;
+
+  /* Grises */
+  --color-gray-100:      #E8E8E6;
+  --color-gray-200:      #D4D4D0;
+  --color-gray-300:      #AEAEAD;
+  --color-gray-400:      #888888;
+  --color-gray-500:      #666666;
+  --color-gray-600:      #444444;
+  --color-gray-700:      #2C2C2C;
+  --color-gray-800:      #1A1A1A;
+
+  /* Acento — Rojo Oxidado */
+  --color-accent:        #C41E24;
+  --color-accent-hover:  #A01820;
+  --color-accent-soft:   #F5E6E7;
+
+  /* Estados */
+  --color-success:       #1A7A4A;
+  --color-success-soft:  #E6F4ED;
+  --color-error:         #C41E24;
+  --color-error-soft:    #F5E6E7;
+  --color-warning:       #B8860B;
+  --color-warning-soft:  #F9F3E3;
+
+  /* ─────────────────────────────────────────────
+   * TIPOGRAFÍA
+   * Display: "Cormorant Garamond" — serif de alta costura
+   * Body:    "DM Sans" — grotesca limpia y moderna
+   * Mono:    "DM Mono" — precios y códigos
+   * ───────────────────────────────────────────── */
+
+  --font-display:  'Cormorant Garamond', 'Times New Roman', serif;
+  --font-body:     'DM Sans', 'Helvetica Neue', Helvetica, sans-serif;
+  --font-mono:     'DM Mono', 'Courier New', monospace;
+
+  /* Escala tipográfica (fluid) */
+  --text-xs:    0.6875rem;   /* 11px */
+  --text-sm:    0.8125rem;   /* 13px */
+  --text-base:  1rem;        /* 16px */
+  --text-md:    1.125rem;    /* 18px */
+  --text-lg:    1.375rem;    /* 22px */
+  --text-xl:    1.75rem;     /* 28px */
+  --text-2xl:   2.25rem;     /* 36px */
+  --text-3xl:   3rem;        /* 48px */
+  --text-4xl:   4rem;        /* 64px */
+  --text-5xl:   5.5rem;      /* 88px */
+
+  /* Pesos */
+  --weight-light:    300;
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  /* Interlineado */
+  --leading-tight:   1.1;
+  --leading-snug:    1.3;
+  --leading-normal:  1.5;
+  --leading-loose:   1.75;
+
+  /* Tracking (letter-spacing) */
+  --tracking-tight:  -0.03em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.05em;
+  --tracking-wider:   0.1em;
+  --tracking-widest:  0.2em;
+
+  /* ─────────────────────────────────────────────
+   * ESPACIADO — Sistema 4px base
+   * ───────────────────────────────────────────── */
+
+  --space-1:    0.25rem;   /*  4px */
+  --space-2:    0.5rem;    /*  8px */
+  --space-3:    0.75rem;   /* 12px */
+  --space-4:    1rem;      /* 16px */
+  --space-5:    1.25rem;   /* 20px */
+  --space-6:    1.5rem;    /* 24px */
+  --space-8:    2rem;      /* 32px */
+  --space-10:   2.5rem;    /* 40px */
+  --space-12:   3rem;      /* 48px */
+  --space-16:   4rem;      /* 64px */
+  --space-20:   5rem;      /* 80px */
+  --space-24:   6rem;      /* 96px */
+  --space-32:   8rem;      /* 128px */
+
+  /* ─────────────────────────────────────────────
+   * CONTENEDOR Y LAYOUT
+   * ───────────────────────────────────────────── */
+
+  --container-max:     1440px;
+  --container-narrow:  960px;
+  --container-padding: clamp(var(--space-4), 4vw, var(--space-12));
+
+  --grid-columns:      12;
+  --grid-gap:          var(--space-6);
+
+  /* ─────────────────────────────────────────────
+   * BORDES Y RADIOS
+   * ───────────────────────────────────────────── */
+
+  --radius-none:   0;
+  --radius-sm:     2px;
+  --radius-md:     4px;
+  --radius-lg:     8px;
+  --radius-full:   9999px;
+
+  --border-hairline:  1px solid var(--color-gray-100);
+  --border-thin:      1px solid var(--color-gray-200);
+  --border-medium:    1px solid var(--color-gray-300);
+  --border-dark:      1px solid var(--color-gray-700);
+  --border-black:     1px solid var(--color-black-pure);
+  --border-accent:    1px solid var(--color-accent);
+
+  /* ─────────────────────────────────────────────
+   * SOMBRAS
+   * ───────────────────────────────────────────── */
+
+  --shadow-xs:  0 1px 2px rgba(0,0,0,0.06);
+  --shadow-sm:  0 2px 8px rgba(0,0,0,0.08);
+  --shadow-md:  0 4px 24px rgba(0,0,0,0.10);
+  --shadow-lg:  0 8px 40px rgba(0,0,0,0.14);
+  --shadow-xl:  0 16px 64px rgba(0,0,0,0.18);
+
+  /* ─────────────────────────────────────────────
+   * TRANSICIONES Y ANIMACIONES
+   * ───────────────────────────────────────────── */
+
+  --ease-out:      cubic-bezier(0.25, 0, 0, 1);
+  --ease-in-out:   cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --duration-fast:   150ms;
+  --duration-base:   250ms;
+  --duration-slow:   400ms;
+  --duration-slower: 600ms;
+
+  --transition-base:   all var(--duration-base) var(--ease-out);
+  --transition-slow:   all var(--duration-slow) var(--ease-out);
+
+  /* ─────────────────────────────────────────────
+   * Z-INDEX SCALE
+   * ───────────────────────────────────────────── */
+
+  --z-base:     1;
+  --z-dropdown: 100;
+  --z-sticky:   200;
+  --z-overlay:  300;
+  --z-modal:    400;
+  --z-toast:    500;
+
+  /* ─────────────────────────────────────────────
+   * BREAKPOINTS (para uso en JS)
+   * ───────────────────────────────────────────── */
+
+  --bp-sm:  640px;
+  --bp-md:  768px;
+  --bp-lg:  1024px;
+  --bp-xl:  1280px;
+  --bp-2xl: 1440px;
+
+}
+
+/* ─── MODO OSCURO (variables de override) ─────── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg-primary:   var(--color-black-soft);
+    --color-bg-secondary: var(--color-gray-800);
+    --color-text-primary: var(--color-white-pure);
+    --color-text-muted:   var(--color-gray-300);
+  }
+}
