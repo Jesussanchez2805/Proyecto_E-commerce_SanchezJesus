@@ -88,6 +88,16 @@ class AdminSidebar extends HTMLElement {
                 <span class="sidebar__item-label">Pedidos</span>
               </button>
             </li>
+            <li>
+              <button class="sidebar__item" data-section="ventas">
+                <span class="sidebar__item-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M4 6h16M4 12h10M4 18h6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="sidebar__item-label">Ventas</span>
+              </button>
+            </li>
           </ul>
         </nav>
 

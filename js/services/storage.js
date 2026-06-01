@@ -16,6 +16,7 @@ const KEYS = Object.freeze({
   PRODUCTS:   'store_products',
   ORDERS:     'store_orders',
   SESSION:    'store_session',
+  VENTAS:     'store_ventas',
 });
 
 /* ─────────────────────────────────────────────────
@@ -219,6 +220,7 @@ function init() {
   const categories = _read(KEYS.CATEGORIES);
   const products   = _read(KEYS.PRODUCTS);
   const orders     = _read(KEYS.ORDERS);
+  const ventas     = _read(KEYS.VENTAS);
 
   if (!categories || categories.length === 0) {
     _write(KEYS.CATEGORIES, SEED_CATEGORIES);
@@ -233,6 +235,10 @@ function init() {
   if (!orders) {
     _write(KEYS.ORDERS, []);
     console.info('[StorageService] Lista de pedidos inicializada.');
+  }
+  if (!ventas) {
+    _write(KEYS.VENTAS, []);
+    console.info('[StorageService] Lista de Ventas inicializada.');
   }
 
   console.info('[StorageService] ✓ Inicialización completada.');
@@ -628,6 +634,71 @@ const orders = {
 };
 
 /* ─────────────────────────────────────────────────
+ * MÓDULO: VENTAS
+ * ───────────────────────────────────────────────── */
+
+const ventas = {
+
+  /**
+   * Obtiene todas los pedidos ordenados por fecha descendente.
+   * @returns {Array<Object>}
+   */
+  getAll() {
+    return (_read(KEYS.ORDERS) || [])
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  },
+
+  getByCategory(categoryId) {
+    if (!categoryId || categoryId === 'all') return this.getAll();
+    return this.getAll().filter(p => p.categoryId === categoryId);
+  },
+
+  /**
+   * Obtiene un pedido por ID.
+   * @param {string} id
+   * @returns {Object|undefined}
+   */
+  getById(id) {
+    return this.getAll().find(o => o.id === id);
+  },
+
+  /**
+   * Crea un nuevo pedido desde el checkout del cliente.
+   *
+   * @param {{
+   *   customer: { documentId, name, address, phone, email },
+   *   items: Array<{ id, code, name, price, quantity }>,
+   * }} data
+   * @returns {{ success: boolean, item?: Object, error?: string }}
+   */
+
+  /**
+   * Actualiza el estado de un pedido.
+   * @param {string} id
+   * @param {'pending'|'confirmed'|'shipped'|'delivered'|'cancelled'} status
+   * @returns {{ success: boolean, error?: string }}
+   */
+  updateStatus(id, status) {
+    const validStatuses = ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'];
+    if (!validStatuses.includes(status)) {
+      return { success: false, error: 'Estado de pedido no válido.' };
+    }
+
+    const all = _read(KEYS.VENTAS) || [];
+    const idx = all.findIndex(o => o.id === id);
+
+    if (idx === -1) return { success: false, error: 'Pedido no encontrado.' };
+
+    all[idx] = { ...all[idx], status, updatedAt: _now() };
+    const ok = _write(KEYS.VENTAS, all);
+
+    return ok
+      ? { success: true }
+      : { success: false, error: 'Error al actualizar el pedido.' };
+  },
+};
+
+/* ─────────────────────────────────────────────────
  * MÓDULO: SESIÓN (Admin Auth)
  * ───────────────────────────────────────────────── */
 
@@ -774,6 +845,7 @@ const StorageService = {
   products,
   orders,
   session,
+  ventas,
   formatPrice,
   formatDate,
   getStatusLabel,

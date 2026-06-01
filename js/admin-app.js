@@ -12,7 +12,7 @@ import './components/admin/admin-sidebar.js';
 import './components/admin/category-manager.js';
 import './components/admin/product-manager.js';
 import './components/admin/order-manager.js';
-
+import './components/admin/ventas-manager.js';
 /* ─────────────────────────────────────────────────
  * INICIALIZACIÓN
  * ───────────────────────────────────────────────── */
@@ -223,6 +223,7 @@ const AdminApp = {
       categories: 'Categorías',
       products:   'Productos',
       orders:     'Pedidos',
+      ventas:     'Ventas',
     };
     const topbarTitle = document.getElementById('topbar-title');
     if (topbarTitle) topbarTitle.textContent = titles[section] || section;
@@ -249,6 +250,9 @@ const AdminApp = {
       case 'orders':
         content.appendChild(document.createElement('order-manager'));
         break;
+      case 'ventas':
+        content.appendChild(document.createElement('ventas-manager'));
+        break;
     }
   },
 
@@ -256,7 +260,9 @@ const AdminApp = {
     const cats    = StorageService.categories.getAll();
     const prods   = StorageService.products.getAll();
     const orders  = StorageService.orders.getAll();
+    const ventas  = StorageService.ventas.getAll();
     const revenue = orders.reduce((s, o) => s + o.total, 0);
+    
 
     const recentOrders = orders.slice(0, 5);
 
@@ -265,9 +271,10 @@ const AdminApp = {
         <!-- KPIs -->
         <div class="dashboard-kpis">
           ${[
-            { label: 'Categorías',  value: cats.length,   icon: 'M4 6h16M4 12h10M4 18h6', color: '#4A90D9' },
+            { label: 'Categorias',  value: cats.length,   icon: 'M4 6h16M4 12h10M4 18h6', color: '#4A90D9' },
             { label: 'Productos',   value: prods.length,  icon: 'M20 7H4a1 1 0 00-1 1v10a1 1 0 001 1h16a1 1 0 001-1V8a1 1 0 00-1-1zM16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2', color: '#1A7A4A' },
             { label: 'Pedidos',     value: orders.length, icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 12h6M9 16h4', color: '#B8860B' },
+            { label: 'Ventas',  value: ventas.length,   icon: 'M4 6h16M4 12h10M4 18h6', color: '#4A90D9' },
           ].map(k => `
             <div class="kpi-card">
               <div class="kpi-card__icon" style="color:${k.color}">
